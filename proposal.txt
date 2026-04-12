@@ -1,0 +1,9 @@
+During the development of the SmartShop App, many changes were made from the original design. Initially, I planned to have support for managing multiple shopping lists, 
+but the implementation was simplified to focus on a single main shopping list to ensure core functionality was completed properly. 
+
+Additionally, the original design that was planned was meant to have more advanced customization for each product group, including custom groups that you could alter. 
+In the current version, product groups are displayed and used for tax calculations, but management features are limited to keep the app stable. 
+
+Another change was improving the Add/Edit screen to support creating and as well as editing items within the same view. 
+Persistent data storage was also implemented using UserDefaults with JSON encoding. Overall, the final implementation focuses on stronger core features such as navigation, 
+item management, tax calculation, and data persistence, ensuring a clean and functional user experience.
