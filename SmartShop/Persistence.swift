@@ -2,7 +2,7 @@
 //  Persistence.swift
 //  SmartShop
 //
-//  Created by Sophia kim on 2026-02-11.
+//  Created by Matthew Zygiel 101487855 on 2026-02-11.
 //
 
 import CoreData

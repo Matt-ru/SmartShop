@@ -1,20 +1,40 @@
+// Name: Matthew Zygiel
+// Student Number: 101487855
+// Description: Displays a breakdown of taxes by product group, including subtotal,
+// tax amount per group, and overall totals for the shopping list.
+
 import SwiftUI
 
 struct TaxSummaryView: View {
     
+    @EnvironmentObject var shoppingList: ShoppingListModel
+    
     var body: some View {
-        VStack(spacing: 20) {
+        VStack {
             
-            Text("Tax Summary")
-                .font(.title)
-                
-            Text("Subtotal: $23.49")
-            Text("Tax: $2.35")
-            Text("Total: $25.84")
-                .bold()
+            List {
+                ForEach(shoppingList.groups) { group in
+                    
+                    let subtotal = shoppingList.totalForGroup(group)
+                    let tax = shoppingList.taxForGroup(group)
+                    
+                    if subtotal > 0 {
+                        VStack(alignment: .leading) {
+                            Text(group.name).bold()
+                            Text("Subtotal: $\(subtotal, specifier: "%.2f")")
+                            Text("Tax: $\(tax, specifier: "%.2f")")
+                        }
+                    }
+                }
+            }
             
+            VStack(spacing: 10) {
+                Text("Total Tax: $\(shoppingList.tax, specifier: "%.2f")")
+                Text("Final Total: $\(shoppingList.total, specifier: "%.2f")")
+                    .bold()
+            }
+            .padding()
         }
         .navigationTitle("Tax Summary")
-        .padding()
     }
 }

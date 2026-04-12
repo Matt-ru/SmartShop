@@ -1,21 +1,16 @@
-//
-//  SmartShopApp.swift
-//  SmartShop
-//
-//  Created by Sophia kim on 2026-02-11.
-//
+// Matthew Zygiel
+// Student ID: 101487855
 
 import SwiftUI
-import CoreData
-
 @main
 struct SmartShopApp: App {
-    let persistenceController = PersistenceController.shared
-
+    
+    @StateObject var shoppingList = ShoppingListModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .environmentObject(shoppingList)
         }
     }
 }

@@ -1,3 +1,6 @@
+// Name: Matthew Zygiel
+// Student ID: 101487855
+
 import SwiftUI
 
 struct HomeView: View {
